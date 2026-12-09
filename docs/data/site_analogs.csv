@@ -1,0 +1,8 @@
+country,iso,trough_year,trough_cover,peak_year_before,peak_cover_before,latest_year,latest_cover,years_below_3m,remit_pct_gdp,inflation_pct,cab_pct_gdp,debt_service_pct_exports,fx_change_pct
+Bangladesh,BGD,2001,1.55,2000,2.01,2025,4.46,5,3.9,2.01,-0.99,9.64,7.03
+Vietnam,VNM,2011,1.47,2007,4.33,2025,2.17,19,,18.68,0.14,3.94,10.19
+India,IND,2012,6.31,2007,10.96,2025,8.85,0,3.77,9.48,-5.0,6.71,14.5
+Sri Lanka,LKA,2022,1.22,2017,3.76,2024,3.28,9,5.15,49.72,-1.95,20.29,62.32
+Pakistan,PAK,2022,1.41,2021,4.37,2025,4.53,6,8.05,19.87,-3.26,44.71,25.76
+Nepal,NPL,2010,6.19,2006,8.2,2025,16.5,0,21.65,9.33,-0.8,10.56,-5.56
+Indonesia,IDN,2008,4.22,2003,8.01,2025,6.32,0,1.33,10.23,0.02,14.48,6.1

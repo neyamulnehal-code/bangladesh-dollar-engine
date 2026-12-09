@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dollar Engine: Bangladesh reserves stress test</title>
+<meta name="description" content="How many months of imports do Bangladesh's reserves cover if garment exports or remittances stall? A live stress test built on World Bank data and 2026 official figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=Azeret+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2713%27 fill=%27%23FFC53D%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#lab">Skip to the stress test</a>
+
+<header class="hud" id="hud">
+  <div class="hud-in">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>DOLLAR ENGINE</a>
+    <nav class="hud-nav" aria-label="Sections">
+      <a href="#lab">Stress lab</a><a href="#peers">Peers</a><a href="#engines">Engines</a><a href="#truths">Two truths</a><a href="#timeline">Timeline</a>
+    </nav>
+    <a class="hud-live" href="#lab" id="hud-live" aria-live="polite">
+      <span class="hud-led" id="hud-led" aria-hidden="true"></span>
+      <span class="hud-lbl">Live cover</span><b id="hud-val">--</b><span class="hud-unit">months</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-l">
+    <p class="eyebrow">Project 05 &middot; Bangladesh macro &middot; World Bank data and 2026 official figures</p>
+    <h1 id="hero-title">Loading the engine</h1>
+    <p class="lede" id="hero-sub"></p>
+    <ul class="facts" id="facts"></ul>
+  </div>
+  <div class="hero-r">
+    <div class="gauge-wrap"><svg id="gauge-hero" class="gauge" viewBox="0 0 300 200" role="img" aria-label="Reserve cover gauge"></svg></div>
+    <p class="gauge-cap" id="hero-gauge-cap"></p>
+  </div>
+</section>
+
+<section class="sec" id="lab">
+  <div class="sec-head">
+    <p class="kicker">01 &middot; Stress lab</p>
+    <h2>Break the engine and read the gauge</h2>
+    <p class="sec-lede">Two sources of dollars feed one tank of reserves. The import bill drains it. Drag a slider or pick a preset and see how many months of imports the tank can still pay for.</p>
+    <div class="presets" id="presets" role="group" aria-label="Scenario presets"></div>
+  </div>
+
+  <div class="lab">
+    <div class="machine" id="machine" aria-hidden="true">
+      <div class="eng eng-rem">
+        <span class="eng-tag">Engine 1</span><span class="eng-name">Remittances</span>
+        <b class="eng-val" id="v-rem">--</b><span class="eng-delta" id="d-rem"></span>
+      </div>
+      <div class="pipe pipe-rem" id="p-rem"><i></i></div>
+      <div class="eng eng-exp">
+        <span class="eng-tag">Engine 2</span><span class="eng-name" id="n-exp">Exports</span>
+        <b class="eng-val" id="v-exp">--</b><span class="eng-delta" id="d-exp"></span>
+      </div>
+      <div class="pipe pipe-exp" id="p-exp"><i></i></div>
+      <div class="tank">
+        <span class="tank-lbl">Reserves</span>
+        <div class="tank-glass"><div class="liquid" id="liquid"></div><div class="floor-line"><span>3 months</span></div></div>
+        <b class="tank-val" id="v-res">--</b>
+      </div>
+      <div class="pipe pipe-out" id="p-out"><i></i></div>
+      <div class="burn">
+        <span class="eng-tag">Drain</span><span class="eng-name">Import bill</span>
+        <b class="eng-val" id="v-imp">--</b><span class="eng-delta" id="d-imp"></span>
+      </div>
+    </div>
+
+    <div class="panel controls">
+      <div class="ctl">
+        <label for="basis">Starting point</label>
+        <select id="basis"></select>
+        <p class="hint" id="basis-note"></p>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="s-exp">Exports change</label><output id="o-exp" for="s-exp">0%</output></div>
+        <input type="range" id="s-exp" min="-40" max="10" step="1" value="0">
+        <p class="hint">Garments are most of it. WTO and UNCTAD give two different LDC-loss estimates.</p>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="s-rem">Remittances change</label><output id="o-rem" for="s-rem">0%</output></div>
+        <input type="range" id="s-rem" min="-40" max="40" step="1" value="0">
+        <p class="hint">Money sent home by workers abroad. Almost all of it is net foreign exchange.</p>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="s-fuel">Fuel import price</label><output id="o-fuel" for="s-fuel">0%</output></div>
+        <input type="range" id="s-fuel" min="0" max="100" step="5" value="0">
+        <p class="hint" id="fuel-note"></p>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="s-off">Import savings when exports fall</label><output id="o-off" for="s-off">0%</output></div>
+        <input type="range" id="s-off" min="0" max="80" step="5" value="0">
+        <p class="hint">Garments import their yarn and fabric, so lost exports also shrink the import bill. This one is your assumption.</p>
+      </div>
+      <div class="ctl-foot"><button type="button" class="btn" id="btn-share">Copy link to this scenario</button><span class="copied" id="copied" role="status"></span></div>
+    </div>
+
+    <div class="panel readout">
+      <div class="gauge-wrap"><svg id="gauge-lab" class="gauge" viewBox="0 0 300 200" role="img" aria-label="Reserve cover after the scenario"></svg></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+      <dl class="nums" id="nums"></dl>
+      <div class="compare" id="compare"></div>
+      <p class="hint">Zones: under 3 months is red, 3 to 6 amber, over 6 green. The three-month line is a common rule of thumb, not a law. The model adds the shock to one year of flows and ignores financing and policy response.</p>
+    </div>
+  </div>
+
+  <div class="panel heat-panel">
+    <h3>Every combination, one year later</h3>
+    <p class="hint">Months of imports covered after the shock. Click a cell to load it into the sliders. Red is under three months.</p>
+    <div class="heat-scroll"><table class="heat" id="heat"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="peers">
+  <div class="sec-head">
+    <p class="kicker">02 &middot; Peer lab</p>
+    <h2>Where Bangladesh stands against six peers</h2>
+    <p class="sec-lede" id="peers-lede"></p>
+    <div class="tabs" id="metric-tabs" role="tablist" aria-label="Metric"></div>
+  </div>
+  <div class="panel chart-panel">
+    <div class="legend" id="peer-legend"></div>
+    <div class="chart" id="peer-chart"></div>
+    <p class="hint" id="peer-note"></p>
+  </div>
+  <div class="panel analog">
+    <div class="analog-head">
+      <h3>Then and now</h3>
+      <div class="seg" id="analog-seg" role="group" aria-label="Compare Bangladesh with"></div>
+    </div>
+    <p class="hint" id="analog-sub"></p>
+    <div class="analog-grid" id="analog"></div>
+    <p class="verdict-line" id="analog-verdict"></p>
+  </div>
+</section>
+
+<section class="sec" id="engines">
+  <div class="sec-head">
+    <p class="kicker">03 &middot; The two engines</p>
+    <h2>Remittances caught up while the tank drained</h2>
+    <p class="sec-lede" id="engines-lede"></p>
+  </div>
+  <div class="panel chart-panel">
+    <div class="legend" id="eng-legend"></div>
+    <div class="chart" id="eng-chart"></div>
+  </div>
+</section>
+
+<section class="sec" id="truths">
+  <div class="sec-head">
+    <p class="kicker">04 &middot; Two truths</p>
+    <h2>The same number can be measured two ways</h2>
+    <p class="sec-lede">A good analyst says which one they used. These three gaps are all real, and each moves the answer.</p>
+  </div>
+  <div class="truths" id="truth-cards"></div>
+</section>
+
+<section class="sec" id="timeline">
+  <div class="sec-head">
+    <p class="kicker">05 &middot; Crisis timeline</p>
+    <h2>Cover, the taka and the dates that mattered</h2>
+    <p class="sec-lede">Bars show reserve cover each year; the line is the official taka rate. Pins after 2025 come from news and central-bank releases, beyond the World Bank data.</p>
+  </div>
+  <div class="panel chart-panel">
+    <div class="legend"><span class="lg"><i style="background:var(--warn)"></i>Reserve cover, months</span><span class="lg"><i class="ln" style="background:var(--ink)"></i>Taka per US$</span></div>
+    <div class="chart" id="tl-chart"></div>
+    <ol class="events" id="events"></ol>
+  </div>
+</section>
+
+<section class="sec" id="findings">
+  <div class="sec-head">
+    <p class="kicker">06 &middot; What the notebook found</p>
+    <h2>Findings, with the limits next to them</h2>
+  </div>
+  <div class="find-grid">
+    <ol class="finds" id="finds"></ol>
+    <div class="panel limits">
+      <h3>Read this before quoting anything</h3>
+      <p id="limits"></p>
+      <h3>Latest official figures (not from the World Bank API)</h3>
+      <table class="tbl" id="official"></table>
+      <p class="hint">Retrieved 9 Dec 2026 from press reports of central bank and agency releases. Check each against the original release.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p><b>The Dollar Engine</b> &middot; Project 05 of 5 &middot; <span id="who"></span></p>
+    <p class="hint">Data: World Bank World Development Indicators (CC BY 4.0), pulled through the public API for Bangladesh, Vietnam, India, Sri Lanka, Pakistan, Nepal and Indonesia. Official 2026 figures as labelled above. The stress test is an accounting identity, not a forecast.</p>
+    <p class="links"><a id="lnk-gh" href="#" hidden>GitHub</a><a id="lnk-nb" href="#" hidden>Kaggle notebook</a><a href="data/site_panel.csv" download>Download the panel (CSV)</a></p>
+    <p class="hint" id="model-check"></p>
+  </div>
+</footer>
+
+<script src="vendor/papaparse.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

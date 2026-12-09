@@ -1,0 +1,8 @@
+1. In 2025, remittances were 0.67x exports of goods and services, 7.4% of GDP and 44% of the import bill (World Bank WDI).
+2. Bangladesh's reserve cover peaked at 8.8 months in 2020 and was 4.5 months in 2025, the last year with all inputs (-49% from the peak).
+3. Stress test on 2025 data (static, one year, no policy response): a 14.28% export loss (WTO estimate) cuts cover from 4.5 to 3.4 months; a 32.24% loss (UNCTAD estimate) cuts it to 2.0 months.
+4. The UNCTAD-sized export loss equals 46% of one year's remittances. Remittances would need to rise by that much to leave cover unchanged.
+5. Lowest reserve cover since 2000 among the seven: Sri Lanka 1.2 months in 2022; Pakistan 1.4 months in 2022; Vietnam 1.5 months in 2011.
+6. GDP per person in current US$ grew 7.8% a year from 2000, rank 4 of 7 (fastest: Vietnam 10.6%).
+7. Yearly taka depreciation and CPI inflation have a correlation of 0.17 across 26 years. With so few points and shared causes (oil, food), treat it as a hint, not pass-through.
+Limits: WDI is annual and arrives with a lag, so 2025-26 figures in site_recent_official.csv come from press and central-bank releases, not the API. The stress test is a one-year accounting identity (reserves plus the cash-flow hit), with no financing, policy response or second-round effects. WTO and UNCTAD export-loss figures are model estimates that differ for reasons of method and base year. Bangladesh's EPB export figures have been revised by billions.
